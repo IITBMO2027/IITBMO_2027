@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IITBMO 2027 — OC Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-page">
+    <section id="admin-lock" class="admin-lock">
+      <p class="section-label">OC ADMIN</p>
+      <h1>Announcements</h1>
+      <form id="unlock-form" class="admin-form">
+        <label for="admin-password">Shared password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Unlock</button>
+        <p id="unlock-error" class="admin-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="admin-panel" class="admin-panel" hidden>
+      <div class="admin-heading">
+        <div>
+          <p class="section-label">OC ADMIN</p>
+          <h1>Manage announcements</h1>
+        </div>
+        <button id="lock-button" class="btn btn-text" type="button">Lock</button>
+      </div>
+
+      <form id="announcement-form" class="admin-form">
+        <input id="announcement-id" type="hidden">
+        <label for="announcement-title">Title</label>
+        <input id="announcement-title" type="text" maxlength="120" required>
+
+        <label for="announcement-description">Description</label>
+        <textarea id="announcement-description" rows="5" maxlength="2000" required></textarea>
+
+        <label for="announcement-date">Display date (optional)</label>
+        <input id="announcement-date" type="date">
+        <small class="admin-help">Leave blank to publish now; the current Indian date and time will be shown automatically.</small>
+
+        <label for="announcement-link">Link (optional)</label>
+        <input id="announcement-link" type="url" placeholder="https://">
+
+        <div class="admin-actions">
+          <button id="save-button" class="btn btn-primary" type="button">Publish announcement</button>
+          <button id="cancel-edit" class="btn btn-text" type="button" hidden>Cancel edit</button>
+        </div>
+        <p id="save-status" class="admin-status" role="status"></p>
+      </form>
+
+      <h2>Published announcements</h2>
+      <div id="admin-announcements" class="admin-list"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const lock = document.getElementById("admin-lock");
+      const panel = document.getElementById("admin-panel");
+      const form = document.getElementById("unlock-form");
+      const announcementForm = document.getElementById("announcement-form");
+      const publishButton = document.getElementById("save-button");
+      const passwordInput = document.getElementById("admin-password");
+      const error = document.getElementById("unlock-error");
+      const lockButton = document.getElementById("lock-button");
+
+      announcementForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+
+      publishButton.addEventListener("click", function () {
+        if (announcementForm.reportValidity()) {
+          announcementForm.requestSubmit();
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const password = passwordInput.value.trim();
+        error.textContent = "Submitting password...";
+
+        if (password !== "iitbmo_27_5") {
+          error.textContent = "Incorrect password.";
+          return;
+        }
+
+        sessionStorage.setItem("iitbmo_oc_password", password);
+        lock.hidden = true;
+        panel.hidden = false;
+        error.textContent = "";
+      });
+
+      lockButton.addEventListener("click", function () {
+        sessionStorage.removeItem("iitbmo_oc_password");
+        panel.hidden = true;
+        lock.hidden = false;
+        passwordInput.value = "";
+        error.textContent = "";
+      });
+    }());
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js?v=20261209-ist"></script>
+</body>
+</html>

@@ -117,7 +117,9 @@
 
   <section class="content-section alt-section" id="announcements">
     <p class="section-label">LATEST UPDATES</p><h2>News &amp; Announcements</h2>
-    <div class="announcement"><time datetime="">Official notification</time><div><strong>IITBMO 2027 information page</strong><p>Registration dates, examination details and downloadable documents will be announced through official channels.</p></div></div>
+    <div id="announcements-list" aria-live="polite">
+      <div class="announcement"><time datetime="">Official notification</time><div><strong>IITBMO 2027 information page</strong><p>Registration dates, examination details and downloadable documents will be announced through official channels.</p></div></div>
+    </div>
   </section>
 
   <section class="content-section" id="downloads">
@@ -231,6 +233,7 @@
   </div>
   <div class="footer-bottom"><strong>IITBMO 2027</strong><span>Mathematics Association · IIT Bombay</span><a href="#home">Back to top ↑</a></div>
 </footer>
-<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js?v=20261209-ist"></script>
 </body>
 </html>

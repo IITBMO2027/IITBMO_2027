@@ -75,3 +75,93 @@ document.querySelectorAll("[data-placeholder-document]").forEach((link) => {
     alert(`${link.dataset.placeholderDocument} will be available after the official document is released.`);
   });
 });
+
+const SUPABASE_URL = "https://opalfloqlzokpfdwnntm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_OqfhGilRW6MONSR9U858Ew_iE_lg6MU";
+
+function formatAnnouncementDate(item) {
+  if (item.event_date) {
+    const date = new Date(`${item.event_date}T12:00:00+05:30`);
+    return {
+      dateTime: item.event_date,
+      label: new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Kolkata"
+      }).format(date)
+    };
+  }
+
+  if (item.created_at) {
+    const date = new Date(item.created_at);
+    return {
+      dateTime: item.created_at,
+      label: `${new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata"
+      }).format(date)} IST`
+    };
+  }
+
+  return { dateTime: "", label: "Announcement" };
+}
+
+async function loadAnnouncements() {
+  const list = document.getElementById("announcements-list");
+  if (!list || !window.supabase) return;
+
+  try {
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data, error } = await supabase
+      .from("announcements")
+      .select("id,title,description,link_url,event_date,created_at")
+      .order("event_date", { ascending: false })
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    if (!data || data.length === 0) return;
+
+    list.replaceChildren();
+    data.forEach((item) => {
+      const article = document.createElement("article");
+      article.className = "announcement";
+
+      const time = document.createElement("time");
+      const announcementDate = formatAnnouncementDate(item);
+      time.dateTime = announcementDate.dateTime;
+      time.textContent = announcementDate.label;
+
+      const content = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+      content.appendChild(title);
+
+      const description = document.createElement("p");
+      description.textContent = item.description || "";
+      content.appendChild(description);
+
+      if (item.link_url) {
+        const link = document.createElement("a");
+        link.className = "inline-link";
+        link.href = item.link_url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "View details →";
+        content.appendChild(link);
+      }
+
+      article.append(time, content);
+      list.appendChild(article);
+    });
+  } catch (error) {
+    console.error("Could not load announcements", error);
+  }
+}
+
+loadAnnouncements();
