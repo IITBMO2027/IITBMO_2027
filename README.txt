@@ -1,22 +1,21 @@
-IITBMO 2027 — Editorial + Mathematical Website
+IITBMO 2027 Website
 
-This is a responsive static website prototype built with HTML, CSS, JavaScript and a custom SVG mathematical illustration. It intentionally contains NO campus photograph.
+TECH STACK:
+- Frontend: HTML, CSS and vanilla JavaScript
+- Announcements database/API: Supabase (PostgreSQL and Supabase JavaScript client)
+- Local preview server: Python http.server
+- Artwork: custom SVG
+- Fonts: Google Fonts
 
-RUN:
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Open index.html with Live Server (or double-click index.html).
+RUN LOCALLY:
+1. Open this folder in VS Code.
+2. In the terminal, run: python -m http.server 5500
+3. Visit http://127.0.0.1:5500/
 
-FILES:
-- index.html — page structure
-- styles.css — design, layout and responsive styling
-- script.js — mobile menu and registration portal placeholder
-- assets/mathematical-surface.svg — custom vector mathematical artwork
+PROJECT FILES:
+- index.html, styles.css, script.js — public website
+- admin.html, admin.css, admin.js — OC announcements interface
+- supabase_setup.sql — database schema and announcement operations
+- assets/ — syllabus, previous-year papers and SVG artwork
 
-BEFORE PUBLISHING:
-- Add the official external registration portal URL in script.js.
-- Replace TBA dates with confirmed dates.
-- Confirm all official wording, syllabus, venue and contact information.
-- Add actual page destinations/PDF links where needed.
-
-This is a front-end prototype. It does not include registration processing, an admin panel, or a database.
+The website does not process registrations; the registration button links to the external portal.
