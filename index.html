@@ -63,11 +63,10 @@
     <div class="dates-title"><h2>Important<br><i>Dates</i></h2></div>
     <div class="timeline">
       <div class="timeline-track"></div>
-      <div class="date-item"><span class="dot active"></span><strong>Registrations Open</strong><small>TBA</small></div>
-      <div class="date-item"><span class="dot"></span><strong>Registrations Close</strong><small>TBA</small></div>
-      <div class="date-item"><span class="dot"></span><strong>Examination</strong><small>TBA</small></div>
-      <div class="date-item"><span class="dot"></span><strong>Answer Key</strong><small>TBA</small></div>
-      <div class="date-item"><span class="dot"></span><strong>Results</strong><small>TBA</small></div>
+      <div class="date-item" data-timeline-event="registration-start"><span class="dot"></span><strong>Registrations Open</strong><small>TBA</small></div>
+      <div class="date-item" data-timeline-event="registration-close"><span class="dot"></span><strong>Registrations Close</strong><small>TBA</small></div>
+      <div class="date-item" data-timeline-event="admit-cards"><span class="dot"></span><strong>Admit Cards Released</strong><small>TBA</small></div>
+      <div class="date-item" data-timeline-event="examination"><span class="dot"></span><strong>Examination</strong><small>TBA</small></div>
     </div>
   </section>
 
@@ -93,8 +92,8 @@
   </section>
 
   <section class="content-section" id="registration">
-    <p class="section-label">REGISTRATION</p><h2>Register for IITBMO 2027</h2><p class="section-intro">Registration opens on a date announced by the organising committee. Complete the form only through the official portal.</p>
-    <div class="registration-panel"><div><strong>Registration deadline</strong><span>TBA</span></div><div><strong>Application process</strong><span>Online application and document upload</span></div><a class="btn btn-primary" id="register-link-section" href="https://konfhub.com/iitb-mathematics-olympiad-2026" target="_blank" rel="noopener">Open registration portal <span>↗</span></a></div>
+    <p class="section-label">REGISTRATION</p><h2>Register for IITBMO 2027</h2><p class="section-intro">Registration opens on 17 December 2026 and closes on 23 January 2027. Complete the form only through the official portal.</p>
+    <div class="registration-panel"><div><strong>Registration deadline</strong><span id="registration-deadline">TBA</span></div><div><strong>Application process</strong><span>Online application and document upload</span></div><a class="btn btn-primary" id="register-link-section" href="https://konfhub.com/iitb-mathematics-olympiad-2026" target="_blank" rel="noopener">Open registration portal <span>↗</span></a></div>
   </section>
 
   <section class="content-section alt-section" id="syllabus-detail">
@@ -112,7 +111,7 @@
 
   <section class="content-section" id="examination">
     <p class="section-label">ON EXAMINATION DAY</p><h2>Examination Details</h2>
-    <div class="info-grid"><article><h3>Date &amp; duration</h3><p>Examination date, reporting time and duration: <strong>TBA</strong>.</p></article><article><h3>Examination pattern</h3><p>Question format, marking scheme and level-specific instructions will follow the official notification.</p></article><article><h3>Important instructions</h3><p>Bring required documents and permitted stationery. Mobile phones and prohibited aids are not allowed.</p></article></div>
+    <div class="info-grid"><article><h3>Date &amp; duration</h3><p>Examination date: <strong>31 January 2027</strong>. Reporting time and duration: <strong>TBA</strong>.</p></article><article><h3>Examination pattern</h3><p>Question format, marking scheme and level-specific instructions will follow the official notification.</p></article><article><h3>Important instructions</h3><p>Bring required documents and permitted stationery. Mobile phones and prohibited aids are not allowed.</p></article></div>
   </section>
 
   <section class="content-section alt-section" id="announcements">
@@ -129,7 +128,7 @@
 
   <section class="content-section alt-section" id="faq">
     <p class="section-label">QUESTIONS</p><h2>Frequently Asked Questions</h2>
-    <div class="faq-list"><details><summary>When does registration open?</summary><p>The registration opening and closing dates will be announced officially.</p></details><details><summary>How do I register?</summary><p>Use only the official Registration Portal link on this website and complete the external application form.</p></details><details><summary>What levels are included?</summary><p>IITBMO 2027 includes Level 1 and Level 2 examinations. Details are available in the official syllabus and notification.</p></details><details><summary>Where can I find previous papers?</summary><p>Level 1 and Level 2 question papers will be listed in the Download Centre once they are officially released.</p></details><details><summary>How will results be announced?</summary><p>Level-wise rankings, winners and award updates will be published on the Results &amp; Rankings page.</p></details></div>
+    <div class="faq-list"><details><summary>When does registration open?</summary><p>Registration opens on 17 December 2026 and closes on 23 January 2027.</p></details><details><summary>How do I register?</summary><p>Use only the official Registration Portal link on this website and complete the external application form.</p></details><details><summary>What levels are included?</summary><p>IITBMO 2027 includes Level 1 and Level 2 examinations. Details are available in the official syllabus and notification.</p></details><details><summary>Where can I find previous papers?</summary><p>Level 1 and Level 2 question papers will be listed in the Download Centre once they are officially released.</p></details><details><summary>How will results be announced?</summary><p>Level-wise rankings, winners and award updates will be published on the Results &amp; Rankings page.</p></details></div>
   </section>
 
   <section class="content-section" id="results">
@@ -139,7 +138,18 @@
 
   <section class="content-section alt-section" id="gallery">
     <p class="section-label">IITBMO THROUGH THE YEARS</p><h2>Gallery</h2>
-    <div class="gallery-grid"><div class="gallery-placeholder"><span aria-hidden="true"></span><strong>N/A</strong></div><div class="gallery-placeholder"><span aria-hidden="true"></span><strong>N/A</strong></div><div class="gallery-placeholder"><span aria-hidden="true"></span><strong>N/A</strong></div></div>
+    <div class="gallery-grid">
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6975.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6948.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6917.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6951.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6896.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6976.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6974.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6949.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6919.webp" alt="IITBMO event photo" loading="lazy"></figure>
+      <figure class="gallery-photo"><img src="assets/gallery/IMG_6946.webp" alt="IITBMO event photo" loading="lazy"></figure>
+    </div>
   </section>
 
   <section class="content-section" id="team">
@@ -234,6 +244,6 @@
   <div class="footer-bottom"><strong>IITBMO 2027</strong><span>Mathematics Association · IIT Bombay</span><a href="#home">Back to top ↑</a></div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js?v=20261209-ist"></script>
+īīīī<script src="script.js?v=20261209-ist"></script>
 </body>
 </html>
