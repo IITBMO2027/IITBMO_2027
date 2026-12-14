@@ -132,7 +132,9 @@ footer{background:var(--navy-deep);color:#fff;padding:48px clamp(35px,8vw,140px)
 .team-person{text-align:center;min-width:0}
 .team-photo{width:132px;aspect-ratio:1;margin:0 auto 12px;display:grid;place-items:center;border:3px solid var(--orange);border-radius:50%;background:linear-gradient(145deg,#fbf6ef,#e7dfd4);color:#68748a;overflow:hidden}
 .overall-team-people .team-photo{width:154px}
+.team-departments .team-photo{width:160px}
 .team-photo span{font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.team-photo img{width:100%;height:100%;object-fit:cover}
 .team-person h4{margin:0;color:var(--navy);font-family:"Playfair Display",serif;font-size:17px;line-height:1.3}
 .team-person p{margin:5px 0 0;color:#68748a;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .department-role{text-align:center}
@@ -141,6 +143,7 @@ footer{background:var(--navy-deep);color:#fff;padding:48px clamp(35px,8vw,140px)
 .department-role+.department-role::before{content:"";position:absolute;top:-21px;left:50%;height:20px;border-left:1px solid #bdb8b1}
 .team-people{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}
 .team-people .team-person{flex:0 1 140px}
+.team-departments .team-people .team-person{flex-basis:160px}
 .team-person strong{display:block;color:var(--navy);font-size:13px;line-height:1.35}
 .no-coordinators{margin:0;color:#68748a;font-size:12px;text-align:center}
 main,.content-section{min-width:0}
