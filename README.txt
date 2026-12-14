@@ -13,10 +13,11 @@ RUN LOCALLY:
 3. Visit http://127.0.0.1:5500/
 
 PROJECT FILES:
-- index.html, styles.css, script.js — public website
-- admin.html, admin.css, admin.js — OC announcements interface
-- supabase_setup.sql — database schema and announcement operations
-- assets/ — syllabus, previous-year papers and SVG artwork
+- index.html, styles.css, script.js – public website
+- admin.html, admin.css, admin.js – OC announcements interface
+- supabase_setup.sql – database schema and announcement operations
+- assets/ – syllabus, previous-year papers and SVG artwork
 
 The website does not process registrations; the registration button links to the external portal.
+
 website deployment test
