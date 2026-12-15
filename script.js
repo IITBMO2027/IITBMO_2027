@@ -90,7 +90,9 @@ function updateTimeline() {
     const eventDate = timelineDates.get(eventId);
     const isComplete = index < currentIndex;
     const isCurrent = index === currentIndex;
-    item.querySelector("small").textContent = formatTimelineDate(eventDate);
+    item.querySelector("small").textContent = eventId === "registration-close"
+      ? `${formatTimelineDate(eventDate)} · 11:59 PM IST`
+      : formatTimelineDate(eventDate);
     item.classList.toggle("is-complete", isComplete);
     item.classList.toggle("is-current", isCurrent);
     item.querySelector(".dot").classList.toggle("complete", isComplete);
@@ -120,7 +122,7 @@ if (!registrationDeadline || Number.isNaN(registrationDeadline.getTime())) {
   throw new Error("Missing or invalid registration closing date.");
 }
 
-registrationDeadlineLabel.textContent = formatTimelineDate(registrationDeadline);
+registrationDeadlineLabel.textContent = `${formatTimelineDate(registrationDeadline)} · 11:59 PM IST`;
 
 function updateCountdown() {
   const remaining = registrationDeadline.getTime() - Date.now();
